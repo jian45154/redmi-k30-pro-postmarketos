@@ -1,0 +1,83 @@
+--- a/arch/arm64/boot/dts/qcom/sm8250-xiaomi-lmi-observer.dts
++++ b/arch/arm64/boot/dts/qcom/sm8250-xiaomi-lmi-observer.dts
+@@ -297,16 +297,76 @@
+ 			regulator-max-microvolt = <1800000>;
+ 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+ 		};
++
++		/* DSI controller rail (vdda), PM8150 LDO9 at 1.2 V. */
++		vreg_l9a_1p2: ldo9 {
++			regulator-name = "vreg_l9a_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		/* Panel IO rail (vddio), PM8150 LDO14 at 1.88 V. */
++		vreg_l14a_1p88: ldo14 {
++			regulator-name = "vreg_l14a_1p88";
++			regulator-min-microvolt = <1880000>;
++			regulator-max-microvolt = <1880000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++
++	/* Panel VCI rail, PM8150L LDO10 at 3.0 V. */
++	regulators-1 {
++		compatible = "qcom,pm8150l-rpmh-regulators";
++		qcom,pmic-id = "c";
++
++		vreg_l10c_3p0: ldo10 {
++			regulator-name = "vreg_l10c_3p0";
++			regulator-min-microvolt = <3000000>;
++			regulator-max-microvolt = <3000000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
+ 	};
+ };
+ 
+ /*
+- * Deliberately left disabled: no upstream driver exists for these lmi
+- * functions, and enabling them would only add unproven kernel paths to the
+- * first experiment. No remoteproc is started either, so no firmware is loaded.
++ * The display path is enabled only in M-r10. It reuses the validated M-r8
++ * board tree and adds the upstream SM8250 MDSS/DPU, the DSI0 controller, the
++ * 7 nm DSI PHY and the lmi AMS667UU01 panel. No remoteproc is started, so no
++ * GPU, ADSP or modem firmware is loaded.
+  */
+ &mdss {
+-	status = "disabled";
++	status = "okay";
++};
++
++&mdss_dsi0 {
++	vdda-supply = <&vreg_l9a_1p2>;
++	status = "okay";
++
++	panel: panel@0 {
++		compatible = "xiaomi,lmi-ams667uu01";
++		reg = <0>;
++
++		vddio-supply = <&vreg_l14a_1p88>;
++		vci-supply = <&vreg_l10c_3p0>;
++		reset-gpios = <&tlmm 46 GPIO_ACTIVE_LOW>;
++
++		port {
++			panel_in: endpoint {
++				remote-endpoint = <&mdss_dsi0_out>;
++			};
++		};
++	};
++};
++
++&mdss_dsi0_out {
++	remote-endpoint = <&panel_in>;
++	data-lanes = <0 1 2 3>;
++};
++
++&mdss_dsi0_phy {
++	vdds-supply = <&vreg_l5a_0p88>;
++	status = "okay";
+ };
+ 
+ &camss {

@@ -1,0 +1,4 @@
+::sysinit:/sbin/openrc sysinit
+::sysinit:/sbin/openrc boot
+::wait:/sbin/openrc default
+::once:/usr/libexec/lmi-observer

@@ -1,0 +1,72 @@
+--- observer-init
++++ observer-init
+@@ -107,9 +107,11 @@
+ }
+ 
+ UDC=$(udc_wait)
++gadget_ready=no
+ if [ -z "$UDC" ]; then
+     log "USB: no UDC after 20 seconds; no bind attempted"
+ elif configure_gadget; then
++    gadget_ready=yes
+     log "USB: configured and bound to $UDC"
+ else
+     log "USB: setup failed; bind not attempted after a failed prerequisite"
+@@ -121,22 +123,25 @@
+ netdev_wait() {
+ 	i=0
+ 	while [ "$i" -lt 20 ]; do
+-		for d in usb0 rndis0 eth0; do
+-			[ -d "/sys/class/net/$d" ] && { echo "$d"; return 0; }
+-		done
++		d=$(cat "$G/functions/rndis.rndis/ifname" 2>/dev/null)
++		[ -n "$d" ] && [ -d "/sys/class/net/$d" ] && { echo "$d"; return 0; }
+ 		i=$((i + 1))
+ 		sleep 1
+ 	done
+ 	return 1
+ }
+ 
+-NETDEV=$(netdev_wait)
+-if [ -z "$NETDEV" ]; then
++NETDEV=
++journal_address=
++if [ "$gadget_ready" = yes ]; then
++    NETDEV=$(netdev_wait)
++fi
++if [ "$gadget_ready" = yes ] && [ -z "$NETDEV" ]; then
+ 	log "NET: no network device appeared within the bounded wait (20 s)"
+-else
++elif [ -n "$NETDEV" ]; then
+ 	log "NET: device $NETDEV"
+-	ip link set "$NETDEV" up 2>/dev/null
+-	if ip addr add 172.16.42.1/24 dev "$NETDEV" 2>/dev/null; then
++	if ip link set "$NETDEV" up 2>/dev/null && ip addr add 172.16.42.1/24 dev "$NETDEV" 2>/dev/null; then
++		journal_address=172.16.42.1
+ 		log "NET: 172.16.42.1/24 assigned to $NETDEV"
+ 	else
+ 		log "NET: could not assign 172.16.42.1/24 to $NETDEV"
+@@ -147,19 +152,19 @@
+ # --- publish the journal over the network ----------------------------------
+ # One-shot listener per connection, with a sleep between attempts: if nc
+ # rejects the options, the loop sleeps instead of spinning at full CPU.
+-if nc --help 2>&1 | grep -q -- '-l' && nc --help 2>&1 | grep -q -- '-p'; then
++if [ -n "$journal_address" ]; then
+ 	(
+ 		while true; do
+ 			{ printf '=== observer journal ===\n'; tail -c 262144 "$JOURNAL";
+                 printf '\n=== kernel journal ===\n'; tail -c 1048576 "$KMSG"; } |
+-                nc -l -p 9000 -w 30 2>/dev/null
++                nc -l -s "$journal_address" -p 9000 -w 30 2>/dev/null
+ 			sleep 2
+ 		done
+ 	) &
+ 	echo $! > "$JOURNAL_DIR/listener.pid"
+-	log "journal listener on TCP 9000 (one-shot per connection)"
++	log "journal listener on $journal_address TCP 9000 (one-shot per connection)"
+ else
+-	log "journal listener NOT started: this nc does not support -l/-p"
++	log "journal listener not started: no configured USB gadget address"
+ fi
+ 
+ # --- heartbeat, never a reboot loop ----------------------------------------

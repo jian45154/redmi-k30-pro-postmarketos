@@ -24,6 +24,10 @@ names are preserved because many notes cite them directly.
 | `48`-`58`, `60`-`64`, `66`-`67` | Retired M-r6/M-r7 execution, generation, readiness, and monitoring chain; removed after governance v4 consolidation. |
 | `59`, `65` | Static release CI and the governance safety lint. |
 | `68`-`69` | Read-only mainline host progress and resource-audit loops. |
+| `78` | Build and verify the `M-r8` Linux 7.3.7 RAM observer components locally. |
+| `79` | Pack and independently unpack the `M-r8` observer, `M-r9` userspace, or `M-r10` display Android boot container locally. |
+| `80` | Build the `M-r9` RAM-only postmarketOS/OpenRC userspace from a frozen APK cache. |
+| `81` | Build the `M-r10` display kernel and DTB on the accepted `M-r8` board tree, reusing the `M-r9` initramfs. |
 
 ## Release pin registry
 

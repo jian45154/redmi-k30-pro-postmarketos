@@ -1,0 +1,12 @@
+#!/bin/sh
+# This initramfs is the complete RAM root, so no switch_root or disk mounts.
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+export PATH
+mount -t proc proc /proc &&
+	mount -t sysfs sysfs /sys &&
+	mount -t devtmpfs devtmpfs /dev &&
+	mount -t tmpfs tmpfs /run || {
+	printf '%s\n' 'M-r9: could not mount the RAM system interfaces'
+	while :; do sleep 60; done
+}
+exec /bin/busybox init
