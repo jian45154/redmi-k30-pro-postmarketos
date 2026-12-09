@@ -1,0 +1,59 @@
+{
+  "schema_version": 4,
+  "status": "completed",
+  "experiment_id": "m-r8-first-ram-observer-20261209",
+  "tier": "ram_rw",
+  "hypothesis": "The M-r8 aligned ARM64 shim with ABL memory and initrd handoff reaches the RAM observer on lmi.",
+  "discriminator": "Require a USB observer journal reporting kernel 7.3.7-m-r8 and observer ready; Fastboot transfer and USB enumeration are separate observations.",
+  "next_if_positive": "Preserve the journal and report the host-to-init milestone; leave persistent boot and storage unchanged.",
+  "next_if_negative": "Preserve the transport and enumeration evidence; no automatic retry or persistent write. Existing installed boot remains the normal recovery path after a manual restart.",
+  "timebox_seconds": 120,
+  "lanes": [],
+  "observations": [
+    {
+      "at": "2026-12-09T02:47:51Z",
+      "note": "Fastboot send/boot OKAY. Windows enumerated the observer USB composite device with the exact LMI-OBSERVER identity; TCP journal pending Windows administrator USB/IP bind. Evidence: logs/m-r8-first-ram-observer-20261209.redacted.txt. No persistent writes or retries."
+    }
+  ],
+  "result": {
+    "outcome": "success",
+    "evidence": "logs/m-r8-first-ram-observer-20261209.redacted.txt",
+    "evidence_sha256": "27e85ad1eb73d897c3f2ed8722229eecf94d1649a4dae95fd5b77f9b9ad81fcb",
+    "recorded_at": "2026-12-09T03:13:42Z",
+    "note": "A single RAM boot reached /init and delivered the expected 7.3.7-m-r8 USB observer journal. No persistent write or automatic retry."
+  },
+  "action": {
+    "operation": "ram_boot",
+    "target": "ram",
+    "profile": null,
+    "profile_sha256": null,
+    "artifact": ".work/m-r8-ramboot-v4/boot-m-r8-ram-observer.img",
+    "artifact_sha256": "096ec2ecfd147003655bb1e5375ec669999674425fe042d9aaba928a3f34e9e5",
+    "artifact_size": 46043136,
+    "exact_command": [
+      "fastboot",
+      "boot",
+      ".work/m-r8-ramboot-v4/boot-m-r8-ram-observer.img"
+    ]
+  },
+  "gates": {
+    "identity": {
+      "expected_product": "lmi"
+    },
+    "persistent_media": {
+      "acknowledged": true,
+      "rebuild_reference": "docs/release/d114-p2-image-regeneration-2026-08-15.md records rebuilding D114 userdata if ever necessary; this observer has no userdata mount path and the existing boot stays untouched."
+    },
+    "rollback": null
+  },
+  "repeat_guard": null,
+  "receipt": {
+    "issued_at": "2026-12-09T02:46:19Z",
+    "expires_at": "2026-12-09T03:01:19Z",
+    "consumed_at": "2026-12-09T02:46:19Z",
+    "authority": "standing-policy",
+    "policy_revision": "2026-07-22.1",
+    "policy_sha256": "d3175b836f1e12d57751e18a11489acbaa24c9c6e55321402382d3a4a015d24f",
+    "action_digest": "d7204a4bdf303f03741eb3c5b74ee3ac321495d3b1d2e9f105cf0261743a2b9e"
+  }
+}

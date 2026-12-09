@@ -1,0 +1,54 @@
+{
+  "schema_version": 4,
+  "status": "completed",
+  "experiment_id": "m-r9-first-ram-userland-20261209",
+  "tier": "ram_rw",
+  "hypothesis": "The handset reaches a real postmarketOS v26.06 OpenRC userspace after replacing only the initramfs on the validated M-r8 boot chain.",
+  "discriminator": "Require the live USB journal to report kernel 7.3.7-m-r8, the M-r9 postmarketOS v26.06 OpenRC default marker, and observer ready.",
+  "next_if_positive": "Archive the journal; keep the tested userland in RAM without mounting device storage.",
+  "next_if_negative": "Preserve transport and boot observations, with no automatic retry or persistent writes.",
+  "timebox_seconds": 120,
+  "lanes": [],
+  "observations": [],
+  "result": {
+    "outcome": "success",
+    "evidence": "logs/m-r9-first-ram-userland-20261209.redacted.txt",
+    "evidence_sha256": "08430388adcdf3b2fee2c15d35ab0f620434888c6db949bc06f397dbaad73b19",
+    "recorded_at": "2026-12-09T03:32:15Z",
+    "note": "One RAM boot delivered kernel 7.3.7-m-r8, the M-r9 postmarketOS v26.06 OpenRC default marker and the USB observer ready marker. No disk-backed rootfs, persistent write, reboot or retry."
+  },
+  "action": {
+    "operation": "ram_boot",
+    "target": "ram",
+    "profile": null,
+    "profile_sha256": null,
+    "artifact": ".work/m-r9-ramboot-final/boot-m-r9-ram-userland.img",
+    "artifact_sha256": "aae5343a9d78f48e04b113d9cda850da6d645bec796c0254edbd2c50d2a77cd0",
+    "artifact_size": 46813184,
+    "exact_command": [
+      "fastboot",
+      "boot",
+      ".work/m-r9-ramboot-final/boot-m-r9-ram-userland.img"
+    ]
+  },
+  "gates": {
+    "identity": {
+      "expected_product": "lmi"
+    },
+    "persistent_media": {
+      "acknowledged": true,
+      "rebuild_reference": "docs/release/d114-p2-image-regeneration-2026-08-15.md describes D114 userdata regeneration; M-r9 RAM init does not mount userdata and does not replace the installed boot."
+    },
+    "rollback": null
+  },
+  "repeat_guard": null,
+  "receipt": {
+    "issued_at": "2026-12-09T03:31:06Z",
+    "expires_at": "2026-12-09T03:46:06Z",
+    "consumed_at": "2026-12-09T03:31:06Z",
+    "authority": "standing-policy",
+    "policy_revision": "2026-07-22.1",
+    "policy_sha256": "d3175b836f1e12d57751e18a11489acbaa24c9c6e55321402382d3a4a015d24f",
+    "action_digest": "641d5dcbcea35c8b7074d0382742779f94ee4def97c746314cf75884bc6e4914"
+  }
+}

@@ -1,0 +1,33 @@
+--- a/drivers/gpu/drm/panel/Kconfig
++++ b/drivers/gpu/drm/panel/Kconfig
+@@ -897,6 +897,20 @@
+ 	  Say Y or M here if you want to enable support for the
+ 	  Samsung AMS581VF01 FHD Plus (2340x1080@60Hz) CMD mode panel.
+ 
++config DRM_PANEL_SAMSUNG_AMS667UU01
++	tristate "Samsung AMS667UU01 AMOLED DSI panel"
++	depends on GPIOLIB
++	depends on OF
++	depends on DRM_MIPI_DSI
++	depends on BACKLIGHT_CLASS_DEVICE
++	help
++	  Say Y or M here if you want to enable support for the
++	  Samsung AMS667UU01 DDIC and the connected MIPI DSI panel.
++	  Currently supported panels:
++
++	    Xiaomi j11 38 08 0a FHD panel
++	    (Xiaomi POCO F2 Pro / Redmi K30 Pro, board lmi)
++
+ config DRM_PANEL_SAMSUNG_AMS639RQ08
+ 	tristate "Samsung AMS639RQ08 panel"
+ 	depends on OF
+--- a/drivers/gpu/drm/panel/Makefile
++++ b/drivers/gpu/drm/panel/Makefile
+@@ -88,6 +88,7 @@
+ obj-$(CONFIG_DRM_PANEL_RONBO_RB070D30) += panel-ronbo-rb070d30.o
+ obj-$(CONFIG_DRM_PANEL_SAMSUNG_AMS581VF01) += panel-samsung-ams581vf01.o
+ obj-$(CONFIG_DRM_PANEL_SAMSUNG_AMS639RQ08) += panel-samsung-ams639rq08.o
++obj-$(CONFIG_DRM_PANEL_SAMSUNG_AMS667UU01) += panel-samsung-ams667uu01.o
+ obj-$(CONFIG_DRM_PANEL_SAMSUNG_ATNA33XC20) += panel-samsung-atna33xc20.o
+ obj-$(CONFIG_DRM_PANEL_SAMSUNG_DB7430) += panel-samsung-db7430.o
+ obj-$(CONFIG_DRM_PANEL_SAMSUNG_LD9040) += panel-samsung-ld9040.o

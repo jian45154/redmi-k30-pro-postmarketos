@@ -1,0 +1,14 @@
+experiment_id=m-r9-first-ram-userland-20261209
+artifact_sha256=aae5343a9d78f48e04b113d9cda850da6d645bec796c0254edbd2c50d2a77cd0
+device_preflight=one lmi bootloader, unlocked, battery 4292 mV, download size accepted
+fastboot_send=OKAY (45716 KiB, 3.759 s)
+fastboot_boot=OKAY (0.099 s)
+usb_observation=1d6b:0104 attached via USB/IP; libusb/TAP connected to 172.16.42.1:9000
+route_status=openrc_default_journal_received
+observer_journal_bytes=1628
+[linux7-init] kernel: Linux linux7-lmi 7.3.7-m-r8 #1 SMP PREEMPT Tue Dec 8 00:00:00 UTC 2026 aarch64 Linux
+[linux7-init] M-r9 postmarketOS v26.06 OpenRC default reached
+[linux7-init] USB: configured and bound to a600000.usb
+[linux7-init] NET: 172.16.42.1/24 assigned to usb0
+[linux7-init] observer ready; staying alive (no reboot, no userdata mount, no firmware)
+No persistent partition write, retry or follow-up reboot was initiated.
