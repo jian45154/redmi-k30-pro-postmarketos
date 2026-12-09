@@ -1,0 +1,54 @@
+{
+  "schema_version": 4,
+  "status": "completed",
+  "experiment_id": "m-r10-first-display-ramboot-20261209",
+  "tier": "ram_rw",
+  "hypothesis": "Enabling the SM8250 MDSS/DPU, DSI0, 7 nm PHY and AMS667UU01 panel on the accepted M-r8 board tree replaces the bootloader white/black-line output with a stable panel image, while the unchanged M-r9 RAM userland still reaches OpenRC default and returns the USB journal.",
+  "discriminator": "Require the live USB journal to report kernel 7.3.7-m-r10, the M-r9 postmarketOS v26.06 OpenRC default marker, observer ready, and DSI/DRM/framebuffer probe evidence; require the operator to report a stable panel image instead of the white/black-line pattern.",
+  "next_if_positive": "Archive the journal and keep the tested system in RAM; do not mount or write device storage.",
+  "next_if_negative": "Preserve the display and transport observations, with no automatic retry, no persistent write and no follow-up boot.",
+  "timebox_seconds": 180,
+  "lanes": [],
+  "observations": [],
+  "result": {
+    "outcome": "success",
+    "evidence": "logs/m-r10-first-display-ramboot-20261209.redacted.txt",
+    "evidence_sha256": "04d71980ff3639ed3cfac9bbb70418a6a56d5f290b05a7f85ca62ba4aa9490e7",
+    "recorded_at": "2026-12-09T04:08:50Z",
+    "note": "One RAM boot initialized the SM8250 DPU, DSI0, 7 nm PHY and AMS667UU01 panel, registered fb0/msmdrmfb, and the operator confirmed boot text on the panel with the white/black-line pattern gone. The unchanged M-r9 OpenRC userland and USB journal still worked. No disk-backed rootfs, persistent write, reboot or retry."
+  },
+  "action": {
+    "operation": "ram_boot",
+    "target": "ram",
+    "profile": null,
+    "profile_sha256": null,
+    "artifact": ".work/m-r10-ramboot/boot-m-r10-ram-display.img",
+    "artifact_sha256": "62b30f08951f6df892ba4082c06d2bd21dffa6b1f67b912963e41cf3c01df922",
+    "artifact_size": 66408448,
+    "exact_command": [
+      "fastboot",
+      "boot",
+      ".work/m-r10-ramboot/boot-m-r10-ram-display.img"
+    ]
+  },
+  "gates": {
+    "identity": {
+      "expected_product": "lmi"
+    },
+    "persistent_media": {
+      "acknowledged": true,
+      "rebuild_reference": "docs/release/d114-p2-image-regeneration-2026-08-15.md describes D114 userdata regeneration; M-r10 RAM init does not mount userdata and does not replace the installed boot."
+    },
+    "rollback": null
+  },
+  "repeat_guard": null,
+  "receipt": {
+    "issued_at": "2026-12-09T04:06:11Z",
+    "expires_at": "2026-12-09T04:21:11Z",
+    "consumed_at": "2026-12-09T04:06:11Z",
+    "authority": "standing-policy",
+    "policy_revision": "2026-07-22.1",
+    "policy_sha256": "d3175b836f1e12d57751e18a11489acbaa24c9c6e55321402382d3a4a015d24f",
+    "action_digest": "3725e53229c44a97cb83772e6e585d2e90c93dae6193d777fbfb07d0189a9db9"
+  }
+}

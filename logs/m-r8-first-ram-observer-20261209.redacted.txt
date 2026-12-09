@@ -1,0 +1,17 @@
+experiment_id=m-r8-first-ram-observer-20261209
+artifact_sha256=096ec2ecfd147003655bb1e5375ec669999674425fe042d9aaba928a3f34e9e5
+device_preflight=one lmi bootloader, unlocked, battery 4250 mV, download size accepted
+fastboot_send=OKAY (44964 KiB, 4.392 s)
+fastboot_boot=OKAY (0.098 s)
+usb_observation=Windows enumerated 1d6b:0104, USB composite, instance suffix LMI-OBSERVER
+route_status=observer_journal_received
+After the Windows administrator shared the device, USB/IP attached it
+to WSL. WSL had no rndis_host driver, so a temporary libusb/TAP bridge
+connected to the read-only journal at 172.16.42.1:9000.
+observer_journal_bytes=129511
+[linux7-init] kernel: Linux linux7-lmi 7.3.7-m-r8 #1 SMP PREEMPT Tue Dec 8 00:00:00 UTC 2026 aarch64 Linux
+[linux7-init] USB: configured and bound to a600000.usb
+[linux7-init] NET: 172.16.42.1/24 assigned to usb0
+[linux7-init] observer ready; staying alive (no reboot, no userdata mount, no firmware)
+device_tree_model=Xiaomi POCO F2 Pro (minimal mainline experiment)
+No persistent partition write, retry or follow-up reboot was initiated.

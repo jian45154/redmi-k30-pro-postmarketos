@@ -1,0 +1,10 @@
+#!/sbin/openrc-run
+description="Verify the M-r9 RAM-only postmarketOS userland"
+
+start() {
+	[ "$RC_RUNLEVEL" = default ] || return 1
+	grep -qx 'ID="postmarketos"' /etc/os-release || return 1
+	grep -qx 'VERSION_ID="v26.06"' /etc/os-release || return 1
+	printf '%s\n' 'M-r9 postmarketOS v26.06 OpenRC default reached' > /run/lmi-ram-proof || return 1
+	einfo "$(cat /run/lmi-ram-proof)"
+}

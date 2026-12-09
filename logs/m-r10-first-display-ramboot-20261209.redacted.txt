@@ -1,0 +1,24 @@
+experiment_id=m-r10-first-display-ramboot-20261209
+artifact_sha256=62b30f08951f6df892ba4082c06d2bd21dffa6b1f67b912963e41cf3c01df922
+device_preflight=one lmi bootloader, unlocked, battery 4304 mV, download size accepted
+fastboot_send=OKAY (64852 KiB, 5.741 s)
+fastboot_boot=OKAY (0.097 s)
+usb_observation=1d6b:0104 attached via USB/IP; libusb/TAP connected to 172.16.42.1:9000
+route_status=openrc_default_journal_and_display_received
+observer_journal_bytes=127091
+panel_visual=operator reported boot text / normal image; the white background with black vertical lines is gone
+[linux7-init] kernel: Linux linux7-lmi 7.3.7-m-r10 #1 SMP PREEMPT Wed Dec 9 00:00:00 UTC 2026 aarch64 Linux
+[linux7-init] M-r9 postmarketOS v26.06 OpenRC default reached
+[linux7-init] observer ready; staying alive (no reboot, no userdata mount, no firmware)
+[linux7-init] USB: configured and bound to a600000.usb
+[linux7-init] NET: 172.16.42.1/24 assigned to usb0
+[    0.671315] msm_dpu ae01000.display-controller: bound ae94000.dsi (ops dsi_ops)
+[    0.677712] [drm:dpu_kms_hw_init:1168] dpu hardware revision:0x60000000
+[    0.693131] [drm] Initialized msm 1.13.0 for ae01000.display-controller on minor 0
+[    0.693220] msm_dpu ae01000.display-controller: no GPU device was found
+[    0.885535] Console: switching to colour frame buffer device 135x150
+[    0.927003] msm_dpu ae01000.display-controller: [drm] fb0: msmdrmfb frame buffer device
+[    0.927410] probe of ae94000.dsi.0 with driver panel-samsung-ams667uu01 returned 0 after 256470 usecs
+[    0.927896] probe of ae94000.dsi with driver msm_dsi returned 0 after 257661 usecs
+transient_probe_warning=DSI PLL(0) lock failed once during deferred probe, followed by successful PHY/DSI/panel probes; no panic, BUG or RCU stall
+No persistent partition write, retry or follow-up reboot was initiated.

@@ -1,0 +1,4 @@
+584d0666c6e019f121cad8c4bfafe5036b519c66c8addc4f52c20e61a9c97375  0001-lmi-observer-display.patch
+c21b988932caf16e0d53b0a23a84227d941dd0394c68243fca27f9853b7ef99b  0002-panel-ams667uu01-kconfig.patch
+df73c071b2a356675ec9a18b81e49f0c4ea66dfe4992a9db60fda57ef9a2c118  panel-samsung-ams667uu01.c
+2feb404d894bec4fde09155ccfbe8e548e0fd42bdccd55fc1a287d183935aa7b  display.fragment
